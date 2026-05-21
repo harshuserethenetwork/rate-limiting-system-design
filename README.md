@@ -142,7 +142,51 @@ Based on the repository’s stated goal, the following approaches are commonly u
 4. **Route-Specific Rate Limiting**
    - Applying different limits per endpoint (e.g., stricter limits on costly routes).
 
-When those are added, the README can be updated to document their configuration and usage patterns.
+5. **User-Based + API Key Based Limiting**
+   - Different limits for authenticated users and/or specific API keys.
+
+6. **Role/Tier Based Rate Limiting**
+   - Higher tiers get higher quotas; internal/admin roles may have custom thresholds.
+
+7. **Burst + Sustained Traffic Limiting**
+   - Allow short bursts (burst capacity) while limiting the long-term steady rate.
+
+8. **Global + Per User Rate Limiting**
+   - Enforce both an overall system cap (global) and per-user caps.
+
+9. **Rate Limiting Libraries Internals**
+   - Study/implement the internals that production libraries use:
+     - token bucket vs leaky bucket vs sliding window
+     - atomicity and race condition handling
+     - clock drift / refill correctness
+     - eviction/cleanup strategies for limiter state
+
+When these are added, this README can be updated to document configuration and usage patterns.
+
+---
+
+## Example “Project” ideas (aligned with the repo’s goals)
+
+### Project 1: JWT Auth API with multiple limiters
+
+Build an auth service with limiter layers such as:
+- **login limiter**
+- **OTP limiter**
+- **signup limiter**
+
+### Project 2: Public API SaaS
+
+A SaaS-style public API with:
+- **API keys**
+- **subscription tiers**
+- **Redis rate limiting**
+
+### Project 3: API Gateway Clone
+
+An API gateway-style system with:
+- **route-specific limits**
+- **burst handling**
+- **analytics dashboard**
 
 ---
 
